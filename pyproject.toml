@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77,<83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gesture-fighter"
+version = "0.1.0"
+description = "A webcam gesture controlled, server authoritative fighting game."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pydantic-settings>=2.8,<3"]
+
+[project.optional-dependencies]
+client = [
+    "mediapipe>=0.10.30,<0.11",
+    "opencv-contrib-python>=4.11,<5",
+    "numpy>=1.26,<3",
+    "pygame>=2.6.1,<3",
+    "websockets>=15,<18",
+]
+server = ["fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1"]
+dev = ["pytest>=8.3,<10", "httpx>=0.28,<1", "ruff>=0.11,<1"]
+
+[dependency-groups]
+release = ["pyinstaller>=6.16,<7"]
+
+[project.scripts]
+gesture-fighter = "client.main:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["client*", "server*", "shared*", "scripts*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".cache", ".python", ".venv", "*.egg-info", "pytest-cache-files-*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

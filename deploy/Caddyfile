@@ -1,0 +1,16 @@
+{$GF_DOMAIN:localhost} {
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+    }
+    # Operational statistics are reached through the loopback-only server port.
+    @private path /metrics
+    respond @private 404
+    reverse_proxy server:8000 {
+        health_uri /ready
+        health_interval 10s
+        health_timeout 3s
+        stream_close_delay 5m
+    }
+}
